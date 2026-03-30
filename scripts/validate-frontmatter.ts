@@ -52,11 +52,11 @@ interface ParsedFrontmatter {
 }
 
 function parseFrontmatter(content: string): ParsedFrontmatter | null {
-  const match = content.match(/^---\n([\s\S]*?)\n---/);
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) return null;
 
   const raw = match[1];
-  const lines = raw.split("\n");
+  const lines = raw.split(/\r?\n/);
   const fields: Record<string, string> = {};
   const metadata: Record<string, string> = {};
   let inMetadata = false;
@@ -116,12 +116,12 @@ function findLineNumber(content: string, pattern: string | RegExp): number | nul
 }
 
 function isYamlArray(rawContent: string, key: string): boolean {
-  const line = rawContent.split("\n").find((l) => l.includes(`${key}:`) && l.includes("["));
+  const line = rawContent.split(/\r?\n/).find((l) => l.includes(`${key}:`) && l.includes("["));
   return !!line;
 }
 
 function isUnquotedBoolean(rawContent: string, key: string): boolean {
-  const line = rawContent.split("\n").find((l) => {
+  const line = rawContent.split(/\r?\n/).find((l) => {
     const m = l.match(new RegExp(`${key}:\\s*(true|false)\\s*$`));
     return m !== null;
   });
