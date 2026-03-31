@@ -1,7 +1,9 @@
 type ActionHandler = (...args: any[]) => unknown;
+type OptionParser = (value: string) => unknown;
 
 export class Command {
   private readonly commands: Map<string, ActionHandler> = new Map();
+  private readonly optionParsers: Map<string, OptionParser> = new Map();
   private currentCommand: string | null = null;
   private currentOptions: Record<string, unknown> = {};
 
@@ -27,6 +29,9 @@ export class Command {
       .replace(/^--/, "")
       .replace(/ <.*$/, "")
       .replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+    if (_parser) {
+      this.optionParsers.set(key, _parser);
+    }
     if (!(key in this.currentOptions)) {
       this.currentOptions[key] = undefined;
     }
@@ -65,8 +70,9 @@ export class Command {
         index += 1;
       }
 
-      if (normalizedKey === "amountSats" && typeof value === "string") {
-        options[normalizedKey] = parseInt(value, 10);
+      const parser = this.optionParsers.get(normalizedKey);
+      if (typeof value === "string" && parser) {
+        options[normalizedKey] = parser(value);
       } else {
         options[normalizedKey] = value;
       }

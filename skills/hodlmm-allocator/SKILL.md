@@ -43,6 +43,8 @@ bun run hodlmm-allocator/hodlmm-allocator.ts doctor
 
 Returns a ranked snapshot of all eligible HODLMM pools.
 
+The status snapshot includes the selected pool, the suggested entry window, and the top ranked pools so agents do not need to call `run` just to recover bin boundaries.
+
 ```bash
 bun run hodlmm-allocator/hodlmm-allocator.ts status
 ```
@@ -72,8 +74,20 @@ All outputs are strict JSON to stdout.
     "recommended_pool": {
       "pool_id": "dlmm_1",
       "pool_name": "sBTC-USDCx-LP",
+      "activeBinId": 504,
+      "totalBins": 1001,
+      "volume24hUsd": 50392,
+      "liquidityUsd": 189452.39,
+      "apr24hPct": 4.77,
+      "binSpread": 0.002,
+      "reserveImbalanceRatio": 0.12,
+      "activeConcentration": 0.18,
       "entry_score": 81,
-      "regime": "calm"
+      "regime": "calm",
+      "recommendedBinWidth": 3,
+      "minBin": 503,
+      "maxBin": 505,
+      "eligible": true
     },
     "entry_window": {
       "active_bin": 504,
@@ -81,7 +95,27 @@ All outputs are strict JSON to stdout.
       "min_bin": 503,
       "max_bin": 505
     },
-    "ranked_pools": []
+    "ranked_pools": [
+      {
+        "poolId": "dlmm_1",
+        "poolName": "sBTC-USDCx-LP",
+        "activeBinId": 504,
+        "totalBins": 1001,
+        "volume24hUsd": 50392,
+        "liquidityUsd": 189452.39,
+        "apr24hPct": 4.77,
+        "binSpread": 0.002,
+        "reserveImbalanceRatio": 0.12,
+        "activeConcentration": 0.18,
+        "riskScore": 19,
+        "regime": "calm",
+        "entryScore": 81,
+        "recommendedBinWidth": 3,
+        "minBin": 503,
+        "maxBin": 505,
+        "eligible": true
+      }
+    ]
   },
   "error": null
 }

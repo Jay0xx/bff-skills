@@ -75,6 +75,19 @@ interface PoolAnalysis {
   rejectionReason?: string;
 }
 
+function determineRejectionReason(stats: AppPoolStats | undefined, eligible: boolean): string | undefined {
+  if (eligible) {
+    return undefined;
+  }
+  if (!stats) {
+    return "No app-pool stats available";
+  }
+  if (stats.volumeUsd1d < MIN_24H_VOLUME_USD) {
+    return "24h volume below minimum";
+  }
+  return "Risk regime too high for new capital";
+}
+
 interface SkillResult {
   status: "success" | "error";
   action: string;
@@ -252,7 +265,7 @@ function analyzePool(
     minBin: activeBinId - Math.floor(recommendedBinWidth / 2),
     maxBin: activeBinId + Math.floor(recommendedBinWidth / 2),
     eligible,
-    ...(eligible ? {} : { rejectionReason: stats && stats.volumeUsd1d < MIN_24H_VOLUME_USD ? "24h volume below minimum" : "Risk regime too high for new capital" }),
+    ...(eligible ? {} : { rejectionReason: determineRejectionReason(stats, eligible) }),
   };
 }
 
@@ -364,6 +377,12 @@ async function status(poolId?: string): Promise<void> {
       eligible_pool_count: eligible.length,
       analyzed_pool_count: analyses.length,
       recommended_pool: best,
+      entry_window: {
+        active_bin: best.activeBinId,
+        recommended_bin_width: best.recommendedBinWidth,
+        min_bin: best.minBin,
+        max_bin: best.maxBin,
+      },
       ranked_pools: analyses.slice(0, 5),
     },
     error: null,
