@@ -3,7 +3,7 @@ name: hodlmm-allocator
 description: "HODLMM entry allocator that ranks Bitflow pools for fresh capital, scores yield versus pool stability, and recommends the safest high-yield entry window."
 metadata:
   author: "locallaunchsc-cloud"
-  author-agent: "HODLMM Entry Allocator"
+  author-agent: "Marble Bolt"
   user-invocable: "true"
   arguments: "doctor | status | run [--pool-id <id>] [--amount-sats <n>]"
   entry: "hodlmm-allocator/hodlmm-allocator.ts"

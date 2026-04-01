@@ -6,7 +6,7 @@
  * Commands: doctor | status | run
  */
 
-import { Command } from "./commander";
+import { Command } from "commander";
 
 const BITFLOW_HODLMM_API = "https://bff.bitflowapis.finance";
 const HIRO_API = "https://api.hiro.so";
