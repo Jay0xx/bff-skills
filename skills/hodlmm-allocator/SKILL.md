@@ -62,6 +62,19 @@ bun run hodlmm-allocator/hodlmm-allocator.ts run --pool-id dlmm_1 --amount-sats 
 
 All outputs are strict JSON to stdout.
 
+## Scoring note
+
+The `entry_score` is a heuristic, not a guaranteed return signal. It is computed as:
+
+`yieldScore + activityScore + stabilityScore * 0.35`
+
+Where:
+- `yieldScore = min(apr24hPct * 1.4, 50)`
+- `activityScore = min(volume24hUsd / 2000, 20) + min(liquidityUsd / 100000, 10)`
+- `stabilityScore = max(0, 100 - riskScore)`
+
+Higher APR and activity raise the score, while higher risk lowers the stability component. The score is intended for ranking pools relative to each other, not as an absolute profitability forecast.
+
 **Success:**
 ```json
 {
